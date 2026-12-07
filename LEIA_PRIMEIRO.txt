@@ -1,0 +1,12 @@
+STREAMBOX 2.2 — INTERFACE + ATUALIZAÇÕES
+
+1. Novo layout responsivo para TV Box e celular, com cartões e navegação por controle remoto.
+2. Verifica atualização na abertura e no botão ATUALIZAR.
+3. O app consulta https://emersonvargas.com/streambox-updates/manifest.json e oferece instalar um APK novo. Este domínio precisa pertencer a você; se não pertencer, altere FEED e a validação da URL em Updates.java ANTES de compilar.
+4. Exemplo de manifesto em manifest.example.json. Ele é um EXEMPLO de FUTURA versão 2.3 (versionCode 203); NÃO publique até o APK 2.3 estar disponível.
+5. Para atualizar sem desinstalar, todas as versões devem ter o MESMO applicationId e a MESMA chave de assinatura. APKs debug gerados em runners diferentes podem ter chaves diferentes e NÃO são bons para atualização automática.
+6. CI GitHub Actions compila APK de teste. Para assinar o APK release, configure os segredos STREAMBOX_KEYSTORE_B64, STREAMBOX_STORE_PASSWORD, STREAMBOX_KEY_ALIAS e STREAMBOX_KEY_PASSWORD; use sempre o MESMO .jks.
+7. Gere uma chave no seu PC (Java keytool): keytool -genkeypair -v -keystore streambox-release.jks -alias streambox -keyalg RSA -keysize 3072 -validity 10000. Guarde o .jks fora do repositório. No PowerShell: [Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\caminho\streambox-release.jks')) e coloque o resultado como secret STREAMBOX_KEYSTORE_B64.
+8. Na PRIMEIRA troca do APK instalado por outro certificado pode ser necessária uma desinstalação (perde dados locais). Depois disso, se a mesma chave for mantida, novas versões podem ser instaladas por cima. O Android exige confirmação do usuário; não é atualização silenciosa.
+9. O app atual usa credenciais IPTV embutidas em Preconfigured.java. Mantenha o repositório PRIVADO e NÃO publique esse arquivo nem o APK em locais não confiáveis.
+10. O projeto NÃO foi compilado/testado em Android real neste ambiente. Use GitHub Actions para compilar e validar.

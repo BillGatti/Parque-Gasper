@@ -1,0 +1,11 @@
+{
+  "android": {
+    "versionCode": 203,
+    "versionName": "2.3",
+    "apkUrl": "https://emersonvargas.com/streambox-updates/StreamBox-v2.3.apk"
+  },
+  "ui": {
+    "subtitle": "Seus filmes, séries e canais em um só lugar",
+    "tvPageSize": 36
+  }
+}
